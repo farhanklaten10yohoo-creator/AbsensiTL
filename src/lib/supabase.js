@@ -7,4 +7,12 @@ const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 export const EMAIL_DOMAIN = 'tl.local';
 export const toEmail = (username) => `${username.trim().toLowerCase()}@${EMAIL_DOMAIN}`;
 
-export const supabase = url && key ? createClient(url, key) : null;
+export const supabase = url && key
+  ? createClient(url, key, {
+      auth: {
+        storage: typeof window !== 'undefined' ? window.sessionStorage : undefined,
+        persistSession: true,
+        autoRefreshToken: true,
+      },
+    })
+  : null;
