@@ -16,9 +16,18 @@ export const NAV = [
 
 export default function Shell({ children }) {
   const [open, setOpen] = useState(true);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState(undefined); // undefined = belum dicek
   const path = usePathname();
   const router = useRouter();
+
+  const toggleMenu = () => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      setMobileOpen((v) => !v);
+    } else {
+      setOpen((v) => !v);
+    }
+  };
 
   useEffect(() => {
     if (!supabase) { setUser(null); return; }
@@ -38,12 +47,13 @@ export default function Shell({ children }) {
 
   return (
     <StoreProvider user={user}>
-      <div className={`app ${open ? '' : 'collapsed'}`}>
+      <div className={`app ${open ? '' : 'collapsed'} ${mobileOpen ? 'drawer-open' : ''}`}>
+        {mobileOpen && <div className="backdrop" onClick={() => setMobileOpen(false)} aria-hidden="true" />}
         <aside>
           <div className="brand"><b>TL</b><span>Camp & Laundry</span></div>
           <nav>
             {NAV.map(([href, ico, label]) => (
-              <Link key={href} href={href} title={label} className={path.startsWith(href) ? 'on' : ''}>
+              <Link key={href} href={href} title={label} className={path.startsWith(href) ? 'on' : ''} onClick={() => setMobileOpen(false)}>
                 <i>{ico}</i><span>{label}</span>
               </Link>
             ))}
@@ -53,9 +63,9 @@ export default function Shell({ children }) {
           <header>
             <button
               className="ghost icon-btn"
-              onClick={() => setOpen(!open)}
+              onClick={toggleMenu}
               aria-label={open ? 'Sembunyikan menu' : 'Tampilkan menu'}
-              title={open ? 'Sembunyikan menu' : 'Tampilkan menu'}
+              title="Menu"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <line x1="3" y1="6" x2="21" y2="6" />
