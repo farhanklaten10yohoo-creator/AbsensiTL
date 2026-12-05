@@ -92,3 +92,9 @@ th { font-weight: 600; color: var(--muted); font-size: 13px; }
 .cam video { width: 100%; max-height: 360px; background: #0d1a1f; border-radius: 6px; transform: scaleX(-1); object-fit: cover; }
 header span { font-size: 14px; }
 code { word-break: break-all; }
+.qr-box { display: grid; justify-items: center; gap: 14px; text-align: center; max-width: 420px; margin: 4px auto; }
+.qr-frame { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: inline-flex; }
+.qr-frame img { display: block; max-width: 100%; height: auto; }
+.qr-timer { width: 100%; max-width: 284px; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.qr-bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.qr-bar > div { height: 100%; background: var(--side); transition: width .4s linear; }

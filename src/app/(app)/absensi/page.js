@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Tabs from '@/components/Tabs';
 import FaceCamera from '@/components/FaceCamera';
+import QrAbsen from '@/components/QrAbsen';
 import { useStore, AREAS, TZ } from '@/lib/store';
 
 const STATUS = ['Belum', 'Hadir', 'Sakit', 'Izin', 'Cuti'];
@@ -66,20 +67,16 @@ function P5M() {
 }
 
 function KruWajah() {
-  const { s, token, addKru, hapusKru, enrollFace } = useStore();
+  const { s, addKru, hapusKru, enrollFace } = useStore();
   const [f, setF] = useState({ nama: '', peran: 'Roomboy' });
   const [cam, setCam] = useState(null); // kru yang sedang didaftarkan wajahnya
-  const [copied, setCopied] = useState(false);
-  const link = typeof window !== 'undefined' && token ? `${window.location.origin}/absen/${token}` : '';
 
   const tambah = async () => { if (f.nama.trim()) { await addKru(f.nama.trim(), f.peran); setF({ ...f, nama: '' }); } };
-  const salin = async () => { try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {} };
 
   return (
     <>
       <div className="ok">
-        Link absen wajah untuk kru (kirim ke HP kru, buka lewat HTTPS):
-        <div className="row" style={{ margin: '6px 0 0' }}><code>{link}</code><button className="btn" onClick={salin}>{copied ? 'Tersalin' : 'Salin link'}</button></div>
+        Untuk absen wajah kru, buka tab <strong>QR Absen</strong> lalu minta kru scan QR dari HP masing-masing di lokasi kerja.
       </div>
       <div className="row">
         <label>Nama kru<input value={f.nama} onChange={(e) => setF({ ...f, nama: e.target.value })} /></label>
@@ -110,6 +107,7 @@ function KruWajah() {
 export default function Page() {
   return <Tabs tabs={[
     { label: 'Absensi', content: <Absensi /> },
+    { label: 'QR Absen', content: <QrAbsen /> },
     { label: 'Plotting tugas', content: <Plotting /> },
     { label: 'P5M & APD', content: <P5M /> },
     { label: 'Kru & wajah', content: <KruWajah /> },
